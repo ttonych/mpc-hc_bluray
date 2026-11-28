@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <dbt.h>
 #include <process.h>
+#include <algorithm>
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -35,7 +36,7 @@ private:
     HANDLE m_thread = nullptr;
     DWORD m_driveMask = 0;
 
-    static bool ReadIdentity(const std::wstring& path, BY_HANDLE_FILE_INFORMATION& info, DWORD& error) {
+    static bool TryReadIdentity(const std::wstring& path, BY_HANDLE_FILE_INFORMATION& info, DWORD& error) {
         DWORD previous = 0;
         const BOOL changed = SetThreadErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX, &previous);
         HANDLE file = CreateFileW(path.c_str(), FILE_READ_ATTRIBUTES,
@@ -48,6 +49,21 @@ private:
         } else error = GetLastError();
         if (changed) SetThreadErrorMode(previous, nullptr);
         return ok;
+    }
+    // A newly mounted image can briefly return ERROR_INVALID_PARAMETER for its index.
+    // Reopen the path on each attempt so a successful retry still identifies the disc.
+    static bool ReadIdentity(const Data& data, BY_HANDLE_FILE_INFORMATION& info, DWORD& error) {
+        ULONGLONG deadline = 0;
+        while (!data.stopped && !data.loss) {
+            if (TryReadIdentity(data.index, info, error)) return true;
+            if (error != ERROR_INVALID_PARAMETER) break;
+            const ULONGLONG now = GetTickCount64();
+            if (!deadline) deadline = now + 2000;
+            if (now >= deadline) break;
+            const DWORD delay = static_cast<DWORD>((std::min)(deadline - now, 250ULL));
+            WaitForSingleObject(data.wake, delay);
+        }
+        return false;
     }
     static bool Same(const BY_HANDLE_FILE_INFORMATION& a, const BY_HANDLE_FILE_INFORMATION& b) {
         return a.dwVolumeSerialNumber == b.dwVolumeSerialNumber
@@ -63,7 +79,7 @@ private:
             if (data->stopped) break;
             BY_HANDLE_FILE_INFORMATION current{};
             DWORD error = 0;
-            const bool readable = ReadIdentity(data->index, current, error);
+            const bool readable = ReadIdentity(*data, current, error);
             if (data->stopped) break;
             if (!readable) data->Lost(Unavailable, error);
             else if (!Same(data->initial, current)) data->Lost(Replaced);
@@ -82,7 +98,7 @@ public:
         auto data = std::make_shared<Data>();
         data->index = root + L"\\BDMV\\index.bdmv";
         DWORD error = 0;
-        if (!data->wake || !ReadIdentity(data->index, data->initial, error)) return false;
+        if (!data->wake || !ReadIdentity(*data, data->initial, error)) return false;
         auto argument = std::make_unique<std::shared_ptr<Data>>(data);
         m_thread = reinterpret_cast<HANDLE>(_beginthreadex(nullptr, 0, Worker, argument.get(), 0, nullptr));
         if (!m_thread) return false;

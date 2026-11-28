@@ -181,7 +181,7 @@
       "path": "src/mpc-hc/BlurayMediaMonitor.h",
       "donor_path": "src/apps/mplayerc/BlurayMediaMonitor.h",
       "donor_sha256": "db8ec12d924b9069282c7fcc49a1c77a9682e65acdb80993d8383286a4dd1ca7",
-      "adapted": false
+      "adapted": true
     },
     {
       "path": "src/mpc-hc/BlurayMenuAudio.h",

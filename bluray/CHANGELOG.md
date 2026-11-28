@@ -8,6 +8,10 @@ Entries become dated version sections when a release is published.
 
 ## Unreleased · 2.8.2-bluray.2
 
+- When Windows temporarily returns error 87 while checking a Blu-ray disc after
+  an ISO switch, MPC-HC reopens the index and checks the disc identity again.
+  A confirmed removal or replacement still ends playback.
+
 - Fixed a failure to return to the menu on UHD BD-J discs whose application
   queries the video dimensions while stopping the film.
 
