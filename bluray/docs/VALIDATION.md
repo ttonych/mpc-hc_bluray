@@ -2,6 +2,30 @@
 
 [Русский](VALIDATION.ru.md) · [Roadmap](ROADMAP.md)
 
+## Release candidate 2.8.2-bluray.2 (2026-11-28)
+
+The ZIP downloaded from the GitHub draft matched the Actions artifact byte for
+byte. Verification covered all 106 files listed in the manifest, a clean portable
+profile, and the EXE product version. The source commit is `46fda2e0d5e2`.
+ZIP SHA-256 is `76cec7866908504913d0c490be3d4ef997b5f8b193f328456175f24132a99148`.
+[Candidate build](https://github.com/ttonych/mpc-hc_bluray/actions/runs/46127839498)
+
+| Check on the downloaded package | Observed result |
+|---|---|
+| One Night Only, UHD BD-J | Three menu → film → menu cycles. Each return rebuilt the graph, restored the selection highlight and accepted navigation. MPC-HC reported D3D11 Native in the film and menu. In three runs, the menu title and buttons appeared 2.26, 2.19 and 2.30 s after the Top Menu command. |
+| One Night Only, audio and portable storage | The menu produced a nonzero signal in the player’s audio session. After reopening the same portable profile, the BD-J application found its saved disc data. The player’s track list confirmed selection of Spanish E-AC3 and English PGS in the film. |
+| Baby Boom, HDMV | A mouse click opened scene selection and another started the selected chapter. Next chapter, popup and return to the menu worked. The player released its ISO mount on close. |
+| Format and track changes | All ten clips in the authored test sequence showed their expected colors. Five compatible changes delivered a native frame in the existing graph. Changing the number of connected audio streams and trying unsupported AVC High 10 exercised the rebuild path. The following supported clip played. |
+| Output settings | Switching from EVR Custom Presenter to madVR preserved the selected D3D11 decoder and native adapter setting with both the internal subtitle renderer and VSFilter selected. |
+| Components from the ZIP | The HEVC probe skipped pixel reconstruction on the single-slice SDR and HDR10 samples. Multi-slice playback and the regular decoding results matched the controls. With PGS delayed by eight seconds, opening read 131,072 bytes versus 1,835,008 with the subtitle size probe enabled. The packaged JAR passed the UHD size and HAVi tests. |
+| Portable and ordinary playback | Clean first run, English and Russian setup, isolated settings import and restart passed. An ordinary H.264 MKV showed successive video frames through madVR. |
+
+Casino Royale encountered a read error on `65535.bdjo` on the first direct
+ISO open. Reopening the same ISO in a fresh portable test session displayed
+its authored MPEG-2 startup notice. The cause of the first read failure was
+undetermined. Playback checks used madVR 210 on an RTX 4060 and external
+Temurin 21.0.12.1+1 for BD-J. Timings measure the visible menu on this system.
+
 ## UHD BD-J video size and menu return
 
 The JAR from the x64 ZIP built at `8844c486d77f` returned 3840×2160
