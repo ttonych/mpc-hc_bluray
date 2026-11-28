@@ -6,7 +6,7 @@ This is the history of MPC-HC Blu-ray additions to the official player.
 For changes in the base player, see the [official MPC-HC 2.8.2 notes](https://github.com/clsid2/mpc-hc/releases/tag/2.8.2).
 Entries become dated version sections when a release is published.
 
-## Unreleased
+## Unreleased · 2.8.2-bluray.2
 
 - Fixed a failure to return to the menu on UHD BD-J discs whose application
   queries the video dimensions while stopping the film.
