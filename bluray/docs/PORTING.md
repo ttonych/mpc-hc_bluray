@@ -8,6 +8,8 @@ Destination: initial port commit `5004099` and follow-up fixes, accepted through
 [PR #1](https://github.com/ttonych/mpc-hc_bluray/pull/1). The first prerelease is
 [2.8.2-bluray.1](https://github.com/ttonych/mpc-hc_bluray/releases/tag/2.8.2-bluray.1); checks and limits are in [Validation](VALIDATION.md).
 
+MPC-HC adapts the imported media monitor to retry Windows error 87 when reading disc identity. Each retry opens a fresh index handle. The two-second retry window applies to initial and periodic checks. A different error, confirmed replacement or removal ends the check.
+
 ## Initial port snapshot, 2026-09-22
 
 The initial table and checks below are historical. Later entries record completed
