@@ -2,6 +2,18 @@
 
 [Русский](VALIDATION.ru.md) · [Roadmap](ROADMAP.md)
 
+## ISO media monitor candidate for 2.8.2-bluray.2 (2026-11-28)
+
+The x64 ZIP from the draft matched the Actions artifact and its manifest.
+Source commit `f79195b7fbfa`, ZIP SHA-256 `3bbed4ee93ed948c721b18868842e3d7fb1db89259cf3d6cb7cc4bcffb7a1d17`.
+[Build](https://github.com/ttonych/mpc-hc_bluray/actions/runs/46132107852)
+
+- Baby Boom → Casino Royale on the same drive letter passed four times in one player process and four times with a new process for the second disc. In the full playback test the HDMV and BD-J menus and feature films opened. MPC-HC reported D3D11 Native during both films with madVR 210.
+- On the candidate ZIP, an independent Windows reader sampled the disc index during 5 transitions and observed no error 87. During a separate local-build rehearsal the reader saw three consecutive error-87 samples, then read the index and both BDJO copies successfully while playback continued. The component regression exercises the monitor itself, including temporary and persistent error 87, disc replacement, explicit removal and other errors.
+- One Night Only completed three menu → film → menu cycles. The ten-clip format test, an ordinary H.264 MKV, clean EN/RU setup, settings import, HEVC and late-PGS probes, and tests on the packaged BD-J JAR passed.
+
+One additional run stopped before the disc switch when the decoder tooltip lost focus. The full case passed on rerun. The recovery applies to the player’s disc identity check. The original first-read failure of the Casino Royale BDJO file remains a separate observation on the preceding candidate.
+
 ## Release candidate 2.8.2-bluray.2 (2026-11-28)
 
 The ZIP downloaded from the GitHub draft matched the Actions artifact byte for
